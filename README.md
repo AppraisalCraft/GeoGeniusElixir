@@ -18,6 +18,10 @@ top of the catalog, and presentation.
 GeoGenius is not a geocoder. It resolves points, polygons, codes, and names against areas
 it already knows about; it does not parse or normalize free-form street addresses.
 
+Building in Rust, or need a catalog with no database server?
+[GeoGenius for Rust](https://github.com/AppraisalCraft/GeoGeniusRust) is a port to SQLite,
+currently in design. See [how the two compare](#elixir-and-rust-versions).
+
 ## What It Does
 
 - Catalog identity: collections, authorities, ranked area types, and areas addressed by a
@@ -501,6 +505,22 @@ without polling.
 | `mix geo_genius.rollback`        | Roll a collection back to its previous release; pass `--yes` to execute it   |
 | `mix geo_genius.status`          | Report import runs and what a collection currently publishes                 |
 | `mix geo_genius.sweep_staging`   | Drop leaked per-run staging tables; pass `--yes` to execute it               |
+
+## Elixir and Rust Versions
+
+[GeoGenius for Rust](https://github.com/AppraisalCraft/GeoGeniusRust) is a standalone port of
+this library to SQLite. It is in design and not released yet. Both are designed around the same
+concepts, JSON manifests, and `area_key`s. Each stands alone: neither needs the other, and they
+do not sync.
+
+|                 | Elixir                                          | Rust                                               |
+|-----------------|-------------------------------------------------|----------------------------------------------------|
+| **Best for**    | Phoenix/Ecto apps on a shared database          | Local-first and embedded apps, with no server      |
+| **Storage**     | One PostgreSQL schema inside your database      | One immutable SQLite file per release, plus a registry |
+| **Geometry**    | PostGIS                                         | Pure Rust                                          |
+| **Shapefiles**  | Through GDAL's `ogr2ogr`                        | Read natively; `ogr2ogr` only for projected files  |
+| **Your tables** | Join through Ecto or SQL                        | Join through Diesel                                |
+| **Interface**   | Elixir API, SQL functions and views, mix tasks  | Rust API and a `geogenius` command-line tool       |
 
 ## Guides
 
