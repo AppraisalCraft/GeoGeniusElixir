@@ -1,4 +1,4 @@
-# GeoGenius
+# ![](docs/assets/geogenius-48.svg) GeoGenius
 
 [![Hex.pm](https://img.shields.io/hexpm/v/geo_genius.svg)](https://hex.pm/packages/geo_genius)
 [![Hex Docs](https://img.shields.io/badge/hex-docs-blue.svg)](https://hexdocs.pm/geo_genius)

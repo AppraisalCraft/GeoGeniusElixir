@@ -92,6 +92,8 @@ defmodule GeoGenius.MixProject do
     [
       main: "readme",
       source_ref: "main",
+      logo: "docs/assets/geogenius.png",
+      assets: %{"docs/assets" => "docs/assets"},
       extras: [
         "README.md",
         "guides/installation.md",
