@@ -20,7 +20,7 @@ it already knows about; it does not parse or normalize free-form street addresse
 
 Building in Rust, or need a catalog with no database server?
 [GeoGenius for Rust](https://github.com/AppraisalCraft/GeoGeniusRust) is a port to SQLite,
-currently in design. See [how the two compare](#elixir-and-rust-versions).
+with a ready-made command to download. See [how the two compare](#elixir-and-rust-versions).
 
 ## What It Does
 
@@ -509,7 +509,7 @@ without polling.
 ## Elixir and Rust Versions
 
 [GeoGenius for Rust](https://github.com/AppraisalCraft/GeoGeniusRust) is a standalone port of
-this library to SQLite. It is in design and not released yet. Both are designed around the same
+this library to SQLite. Both are designed around the same
 concepts, JSON manifests, and `area_key`s. Each stands alone: neither needs the other, and they
 do not sync.
 
